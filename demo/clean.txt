@@ -1,0 +1,12 @@
+NORTHBRIDGE — ORIGINAL FICTIONAL INVOICE
+Invoice Number: INV-NB-108
+Invoice Date: 2026-12-10
+Vendor: Northbridge Office Supply
+Purchase Order: PO-4401
+Currency: INR
+ITEM|Desk organizers|50|300.00|15000.00
+ITEM|Cable trays|20|500.00|10000.00
+Subtotal: ₹25,000.00
+Tax: ₹4,500.00
+Grand Total: ₹29,500.00
+Payment Terms: 30 days

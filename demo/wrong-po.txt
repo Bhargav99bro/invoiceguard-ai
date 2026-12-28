@@ -1,0 +1,9 @@
+VIOLET RIDGE — ORIGINAL FICTIONAL INVOICE
+Invoice Reference: VR-4
+Date issued: 2026-12-17
+Seller: Violet Ridge Components
+Purchase Order Number: PO-4404
+Currency Code: GBP
+Net total: 500
+VAT Amount: 100
+Gross Total: 600

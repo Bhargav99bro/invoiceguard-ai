@@ -1,0 +1,11 @@
+NORTHBRIDGE — ORIGINAL FICTIONAL INVOICE
+Invoice No: INV-NB-109
+Issue Date: 11 Dec 2026
+Supplier: Northbridge Office Supply
+PO No: PO-4401
+Invoice Currency: INR
+ITEM|Desk organizers|50|300|15000
+ITEM|Cable trays|20|500|10000
+Net Amount: 25000
+Tax Amount: 4500
+Amount Due: 30500

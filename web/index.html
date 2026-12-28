@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>InvoiceGuard AI — Evidence-led invoice review</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div class="brand"><div class="logo">IG</div><div><strong>InvoiceGuard<span> AI</span></strong><small>Accounts payable · local review</small></div></div><div class="badge">● OFFLINE / LOCAL</div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">AI / AUTOMATION PROJECT 04</div><h1>From invoice text<br>to a <em>verified record.</em></h1><p>Extract fields with a local NLP classifier, expose source evidence and compare totals against a reference purchase order. Nothing is paid or sent.</p></div><div class="meta"><small>PIPELINE</small><strong>Extract → Reconcile → Review</strong><small>8 structured fields · confidence and evidence · decimal arithmetic</small></div></section>
+<section class="workspace">
+<div class="panel source">
+<div class="panelhead"><span class="step">01</span><div><h2>Source document</h2><p>Fictional samples or your own local files</p></div></div>
+<label for="samples">Demo scenarios</label><select id="samples"><option>Loading sample invoices…</option></select>
+<label for="file">Upload text or text-layer PDF</label><input id="file" type="file" accept=".txt,.md,.pdf">
+<label for="source">Invoice text</label><textarea id="source" rows="17" spellcheck="false" placeholder="Paste a labelled invoice here"></textarea>
+<details><summary>Purchase order reference data</summary><p class="tip">The initial JSON contains fictional POs. Replace it with your own trusted records to compare.</p><textarea id="orders" rows="9" spellcheck="false"></textarea></details>
+<div class="controls"><label for="mode">Engine</label><select id="mode"><option value="hybrid">Hybrid · alias + NLP</option><option value="rules">Rules-only baseline</option></select><button id="run">Analyze invoice →</button></div>
+<div id="error" role="alert"></div>
+</div>
+<div class="panel review">
+<div class="panelhead"><span class="step">02</span><div><h2>Reconciliation</h2><p>Read the source before using any extracted value</p></div></div>
+<div id="empty" class="empty"><span>◎</span><h3>Awaiting analysis</h3><p>Choose a sample or paste your invoice, then analyze to see extraction and reconciliation.</p></div>
+<div id="result" hidden>
+<div id="status" class="status"></div>
+<div class="stats"><div><small>FIELDS FOUND</small><b id="count">—</b></div><div><small>MODEL EXTRACTED</small><b id="mlcount">—</b></div><div><small>ISSUES</small><b id="issues-count">—</b></div></div>
+<div class="sectiontitle"><h3>Review findings</h3><span>Block / Review</span></div><div id="issues"></div>
+<div class="sectiontitle"><h3>Extracted fields</h3><span>Source evidence</span></div>
+<table><thead><tr><th>Field / current value</th><th>Evidence / method</th></tr></thead><tbody id="fields"></tbody></table>
+<div class="sectiontitle"><h3>Matched purchase order</h3></div><div id="matched"></div>
+<div class="sectiontitle"><h3>Line item checks</h3></div><div id="items"></div>
+<div class="actions"><button id="revalidate" class="secondary">Apply corrections &amp; recheck</button><button id="export">Export JSON ↓</button></div>
+<p class="tip">Human corrections retain original evidence and warnings. MATCHED only means these checks passed, not payment approval.</p>
+</div></div></section>
+<section class="bench"><div><div class="eyebrow">REPRODUCIBLE EVALUATION</div><h2>Measure extraction, not hype.</h2><p>Original synthetic holdout templates. The rules-only baseline is compared against the locally trained NLP model. Scores below are not production estimates.</p></div><div id="benchmark" class="benchdata">Loading saved benchmark…</div></section>
+<details class="documentation"><summary>Architecture and limitations</summary><p><b>Text input → labelled field candidates → deterministic alias match or local TF-IDF + logistic regression classifier → normalized fields → exact source lines → PO and arithmetic checks → manual review.</b></p><p>Supports text-layer PDFs and structured label-value text, not OCR or arbitrary tables. Line items require ITEM|description|quantity|unit price|amount syntax. Classifier scores are not calibrated probabilities and unfamiliar labels can be missed. No payment, external API, database, or production deployment is included.</p></details>
+</main><footer><span>InvoiceGuard AI</span><span>Local portfolio prototype · fictional demo data · no payment automation</span></footer>
+</body></html>

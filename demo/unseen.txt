@@ -1,0 +1,9 @@
+CEDARLINE — ORIGINAL FICTIONAL INVOICE
+Billing document identifier: CL-82
+Invoice issued date: 12 Dec 2026
+Supplier legal name: Cedarline Logistics
+Purchase order reference code: PO-4402
+Billing currency code: USD
+Net subtotal figure: 600.00
+Total sales tax amount: 48.00
+Grand total due: 648.00

@@ -1,0 +1,508 @@
+{
+  "document_count": 14,
+  "field_count": 109,
+  "description": "Exact-value field recall excludes intentionally missing or invalid fields; precision penalizes extra and wrong predicted fields. Decision label agreement is a separate metric. Holdout labels and fixtures are synthetic and were authored separately from training aliases.",
+  "rules": {
+    "field_correct": 85,
+    "predicted_fields": 85,
+    "field_recall": 0.7798165137614679,
+    "field_precision": 1.0,
+    "missing": 24,
+    "wrong": 0,
+    "unexpected": 0,
+    "status_correct": 11,
+    "cases": [
+      {
+        "id": "H01",
+        "description": "Known labels, consistent PO",
+        "expected_status": "MATCHED",
+        "actual_status": "MATCHED",
+        "field_errors": [],
+        "review_codes": []
+      },
+      {
+        "id": "H02",
+        "description": "Label paraphrases unseen during training",
+        "expected_status": "MATCHED",
+        "actual_status": "REVIEW",
+        "field_errors": [
+          {
+            "field": "invoice_number",
+            "expected": "Q2-91",
+            "actual": null
+          },
+          {
+            "field": "invoice_date",
+            "expected": "2026-12-02",
+            "actual": null
+          },
+          {
+            "field": "vendor",
+            "expected": "Cedarline Logistics",
+            "actual": null
+          },
+          {
+            "field": "po_number",
+            "expected": "PO-4402",
+            "actual": null
+          },
+          {
+            "field": "currency",
+            "expected": "USD",
+            "actual": null
+          },
+          {
+            "field": "subtotal",
+            "expected": "600.00",
+            "actual": null
+          },
+          {
+            "field": "tax",
+            "expected": "48.00",
+            "actual": null
+          },
+          {
+            "field": "total",
+            "expected": "648.00",
+            "actual": null
+          }
+        ],
+        "review_codes": [
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "po_missing"
+        ]
+      },
+      {
+        "id": "H03",
+        "description": "Unseen mixed labels, equals delimiter",
+        "expected_status": "MATCHED",
+        "actual_status": "REVIEW",
+        "field_errors": [
+          {
+            "field": "invoice_number",
+            "expected": "ZM-003",
+            "actual": null
+          },
+          {
+            "field": "invoice_date",
+            "expected": "2026-12-03",
+            "actual": null
+          },
+          {
+            "field": "vendor",
+            "expected": "Bluefern Software",
+            "actual": null
+          },
+          {
+            "field": "po_number",
+            "expected": "PO-4403",
+            "actual": null
+          },
+          {
+            "field": "currency",
+            "expected": "EUR",
+            "actual": null
+          },
+          {
+            "field": "subtotal",
+            "expected": "950.00",
+            "actual": null
+          },
+          {
+            "field": "tax",
+            "expected": "190.00",
+            "actual": null
+          },
+          {
+            "field": "total",
+            "expected": "1140.00",
+            "actual": null
+          }
+        ],
+        "review_codes": [
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "po_missing"
+        ]
+      },
+      {
+        "id": "H04",
+        "description": "Wrong arithmetic",
+        "expected_status": "BLOCK",
+        "actual_status": "BLOCK",
+        "field_errors": [],
+        "review_codes": [
+          "total_mismatch",
+          "po_mismatch"
+        ]
+      },
+      {
+        "id": "H05",
+        "description": "Wrong vendor; internally correct arithmetic",
+        "expected_status": "BLOCK",
+        "actual_status": "BLOCK",
+        "field_errors": [],
+        "review_codes": [
+          "po_mismatch"
+        ]
+      },
+      {
+        "id": "H06",
+        "description": "Ambiguous numeric date requires review",
+        "expected_status": "REVIEW",
+        "actual_status": "REVIEW",
+        "field_errors": [],
+        "review_codes": [
+          "invalid_field",
+          "missing_field"
+        ]
+      },
+      {
+        "id": "H07",
+        "description": "Absent vendor; customer distractor",
+        "expected_status": "REVIEW",
+        "actual_status": "REVIEW",
+        "field_errors": [],
+        "review_codes": [
+          "missing_field"
+        ]
+      },
+      {
+        "id": "H08",
+        "description": "Conflicting grand total, preferred first valid value",
+        "expected_status": "REVIEW",
+        "actual_status": "REVIEW",
+        "field_errors": [],
+        "review_codes": [
+          "conflicting_candidates"
+        ]
+      },
+      {
+        "id": "H09",
+        "description": "Invalid quantity arithmetic",
+        "expected_status": "BLOCK",
+        "actual_status": "BLOCK",
+        "field_errors": [],
+        "review_codes": [
+          "line_mismatch"
+        ]
+      },
+      {
+        "id": "H10",
+        "description": "Missing purchase order in supplied catalog",
+        "expected_status": "REVIEW",
+        "actual_status": "REVIEW",
+        "field_errors": [],
+        "review_codes": [
+          "po_missing"
+        ]
+      },
+      {
+        "id": "H11",
+        "description": "Out-of-distribution shorthand field names",
+        "expected_status": "MATCHED",
+        "actual_status": "REVIEW",
+        "field_errors": [
+          {
+            "field": "invoice_number",
+            "expected": "X-111",
+            "actual": null
+          },
+          {
+            "field": "invoice_date",
+            "expected": "2026-12-11",
+            "actual": null
+          },
+          {
+            "field": "vendor",
+            "expected": "Bluefern Software",
+            "actual": null
+          },
+          {
+            "field": "po_number",
+            "expected": "PO-4403",
+            "actual": null
+          },
+          {
+            "field": "currency",
+            "expected": "EUR",
+            "actual": null
+          },
+          {
+            "field": "subtotal",
+            "expected": "950.00",
+            "actual": null
+          },
+          {
+            "field": "tax",
+            "expected": "190.00",
+            "actual": null
+          },
+          {
+            "field": "total",
+            "expected": "1140.00",
+            "actual": null
+          }
+        ],
+        "review_codes": [
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "po_missing"
+        ]
+      },
+      {
+        "id": "H12",
+        "description": "Unsupported currency requires review",
+        "expected_status": "REVIEW",
+        "actual_status": "REVIEW",
+        "field_errors": [],
+        "review_codes": [
+          "invalid_field",
+          "missing_field"
+        ]
+      },
+      {
+        "id": "H13",
+        "description": "Mixed case, thousands grouping and tab-delimited fields",
+        "expected_status": "MATCHED",
+        "actual_status": "MATCHED",
+        "field_errors": [],
+        "review_codes": []
+      },
+      {
+        "id": "H14",
+        "description": "Line sum differs from listed subtotal",
+        "expected_status": "BLOCK",
+        "actual_status": "BLOCK",
+        "field_errors": [],
+        "review_codes": [
+          "items_mismatch"
+        ]
+      }
+    ]
+  },
+  "hybrid": {
+    "field_correct": 100,
+    "predicted_fields": 100,
+    "field_recall": 0.9174311926605505,
+    "field_precision": 1.0,
+    "missing": 9,
+    "wrong": 0,
+    "unexpected": 0,
+    "status_correct": 12,
+    "cases": [
+      {
+        "id": "H01",
+        "description": "Known labels, consistent PO",
+        "expected_status": "MATCHED",
+        "actual_status": "MATCHED",
+        "field_errors": [],
+        "review_codes": []
+      },
+      {
+        "id": "H02",
+        "description": "Label paraphrases unseen during training",
+        "expected_status": "MATCHED",
+        "actual_status": "REVIEW",
+        "field_errors": [
+          {
+            "field": "invoice_number",
+            "expected": "Q2-91",
+            "actual": null
+          }
+        ],
+        "review_codes": [
+          "low_confidence",
+          "missing_field"
+        ]
+      },
+      {
+        "id": "H03",
+        "description": "Unseen mixed labels, equals delimiter",
+        "expected_status": "MATCHED",
+        "actual_status": "MATCHED",
+        "field_errors": [],
+        "review_codes": []
+      },
+      {
+        "id": "H04",
+        "description": "Wrong arithmetic",
+        "expected_status": "BLOCK",
+        "actual_status": "BLOCK",
+        "field_errors": [],
+        "review_codes": [
+          "total_mismatch",
+          "po_mismatch"
+        ]
+      },
+      {
+        "id": "H05",
+        "description": "Wrong vendor; internally correct arithmetic",
+        "expected_status": "BLOCK",
+        "actual_status": "BLOCK",
+        "field_errors": [],
+        "review_codes": [
+          "po_mismatch"
+        ]
+      },
+      {
+        "id": "H06",
+        "description": "Ambiguous numeric date requires review",
+        "expected_status": "REVIEW",
+        "actual_status": "REVIEW",
+        "field_errors": [],
+        "review_codes": [
+          "invalid_field",
+          "missing_field"
+        ]
+      },
+      {
+        "id": "H07",
+        "description": "Absent vendor; customer distractor",
+        "expected_status": "REVIEW",
+        "actual_status": "REVIEW",
+        "field_errors": [],
+        "review_codes": [
+          "missing_field"
+        ]
+      },
+      {
+        "id": "H08",
+        "description": "Conflicting grand total, preferred first valid value",
+        "expected_status": "REVIEW",
+        "actual_status": "REVIEW",
+        "field_errors": [],
+        "review_codes": [
+          "conflicting_candidates"
+        ]
+      },
+      {
+        "id": "H09",
+        "description": "Invalid quantity arithmetic",
+        "expected_status": "BLOCK",
+        "actual_status": "BLOCK",
+        "field_errors": [],
+        "review_codes": [
+          "line_mismatch"
+        ]
+      },
+      {
+        "id": "H10",
+        "description": "Missing purchase order in supplied catalog",
+        "expected_status": "REVIEW",
+        "actual_status": "REVIEW",
+        "field_errors": [],
+        "review_codes": [
+          "po_missing"
+        ]
+      },
+      {
+        "id": "H11",
+        "description": "Out-of-distribution shorthand field names",
+        "expected_status": "MATCHED",
+        "actual_status": "REVIEW",
+        "field_errors": [
+          {
+            "field": "invoice_number",
+            "expected": "X-111",
+            "actual": null
+          },
+          {
+            "field": "invoice_date",
+            "expected": "2026-12-11",
+            "actual": null
+          },
+          {
+            "field": "vendor",
+            "expected": "Bluefern Software",
+            "actual": null
+          },
+          {
+            "field": "po_number",
+            "expected": "PO-4403",
+            "actual": null
+          },
+          {
+            "field": "currency",
+            "expected": "EUR",
+            "actual": null
+          },
+          {
+            "field": "subtotal",
+            "expected": "950.00",
+            "actual": null
+          },
+          {
+            "field": "tax",
+            "expected": "190.00",
+            "actual": null
+          },
+          {
+            "field": "total",
+            "expected": "1140.00",
+            "actual": null
+          }
+        ],
+        "review_codes": [
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "missing_field",
+          "po_missing"
+        ]
+      },
+      {
+        "id": "H12",
+        "description": "Unsupported currency requires review",
+        "expected_status": "REVIEW",
+        "actual_status": "REVIEW",
+        "field_errors": [],
+        "review_codes": [
+          "invalid_field",
+          "missing_field"
+        ]
+      },
+      {
+        "id": "H13",
+        "description": "Mixed case, thousands grouping and tab-delimited fields",
+        "expected_status": "MATCHED",
+        "actual_status": "MATCHED",
+        "field_errors": [],
+        "review_codes": []
+      },
+      {
+        "id": "H14",
+        "description": "Line sum differs from listed subtotal",
+        "expected_status": "BLOCK",
+        "actual_status": "BLOCK",
+        "field_errors": [],
+        "review_codes": [
+          "items_mismatch"
+        ]
+      }
+    ]
+  }
+}

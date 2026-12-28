@@ -1,0 +1,40 @@
+test_bad_item_syntax (test_invoiceguard.EngineTests.test_bad_item_syntax) ... ok
+test_bad_line_math (test_invoiceguard.EngineTests.test_bad_line_math) ... ok
+test_bad_line_sum (test_invoiceguard.EngineTests.test_bad_line_sum) ... ok
+test_clean (test_invoiceguard.EngineTests.test_clean) ... ok
+test_conflicting_total (test_invoiceguard.EngineTests.test_conflicting_total) ... ok
+test_correction_cannot_erase_original_warning (test_invoiceguard.EngineTests.test_correction_cannot_erase_original_warning) ... ok
+test_date_normalization (test_invoiceguard.EngineTests.test_date_normalization) ... ok
+test_duplicate_batch (test_invoiceguard.EngineTests.test_duplicate_batch) ... ok
+test_human_edit_provenance (test_invoiceguard.EngineTests.test_human_edit_provenance) ... ok
+test_input_limit (test_invoiceguard.EngineTests.test_input_limit) ... ok
+test_invalid_edit (test_invoiceguard.EngineTests.test_invalid_edit) ... ok
+test_invalid_extension (test_invoiceguard.EngineTests.test_invalid_extension) ... ok
+test_invalid_money (test_invoiceguard.EngineTests.test_invalid_money) ... ok
+test_missing_reference_fields (test_invoiceguard.EngineTests.test_missing_reference_fields) ... ok
+test_money_exact (test_invoiceguard.EngineTests.test_money_exact) ... ok
+test_nlp_unseen_variant (test_invoiceguard.EngineTests.test_nlp_unseen_variant) ... ok
+test_numeric_date (test_invoiceguard.EngineTests.test_numeric_date) ... ok
+test_pdf_text_layer (test_invoiceguard.EngineTests.test_pdf_text_layer) ... ok
+test_pdf_without_text (test_invoiceguard.EngineTests.test_pdf_without_text) ... ok
+test_source_evidence (test_invoiceguard.EngineTests.test_source_evidence) ... ok
+test_total_mismatch (test_invoiceguard.EngineTests.test_total_mismatch) ... ok
+test_training_distractor (test_invoiceguard.EngineTests.test_training_distractor) ... ok
+test_unknown_po (test_invoiceguard.EngineTests.test_unknown_po) ... ok
+test_unknown_reference_fields (test_invoiceguard.EngineTests.test_unknown_reference_fields) ... ok
+test_unsupported_currency (test_invoiceguard.EngineTests.test_unsupported_currency) ... ok
+test_utf8_loading (test_invoiceguard.EngineTests.test_utf8_loading) ... ok
+test_wrong_po (test_invoiceguard.EngineTests.test_wrong_po) ... ok
+test_api_analyze (test_invoiceguard.HttpTests.test_api_analyze) ... ok
+test_api_invalid_input (test_invoiceguard.HttpTests.test_api_invalid_input) ... ok
+test_api_upload (test_invoiceguard.HttpTests.test_api_upload) ... ok
+test_bad_path (test_invoiceguard.HttpTests.test_bad_path) ... ok
+test_benchmark_api (test_invoiceguard.HttpTests.test_benchmark_api) ... ok
+test_cross_origin_block (test_invoiceguard.HttpTests.test_cross_origin_block) ... ok
+test_home (test_invoiceguard.HttpTests.test_home) ... ok
+test_invalid_host (test_invoiceguard.HttpTests.test_invalid_host) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 10.272s
+
+OK
